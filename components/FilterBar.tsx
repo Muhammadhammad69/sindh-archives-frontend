@@ -21,8 +21,8 @@ export default function FilterBar({ selected, onChange }: FilterBarProps) {
           onClick={() => onChange(f.value)}
           className={`px-4 py-2 rounded-lg text-sm font-medium transition-all ${
             selected === f.value
-              ? "bg-[#1e3a5f] text-white"
-              : "bg-white text-[#1e3a5f] border border-[#1e3a5f] hover:bg-[#1e3a5f] hover:text-white"
+              ? "bg-green-700 text-white"
+              : "bg-white text-green-700 border border-green-700 hover:bg-green-700 hover:text-white"
           }`}
         >
           {f.label}
@@ -35,7 +35,7 @@ export default function FilterBar({ selected, onChange }: FilterBarProps) {
         onChange={(e) => {
           if (e.target.value) onChange(e.target.value);
         }}
-        className="px-4 py-2 rounded-lg text-sm border border-[#1e3a5f] text-[#1e3a5f] cursor-pointer"
+        className="px-4 py-2 rounded-lg text-sm border border-green-700 text-green-700 cursor-pointer"
       />
     </div>
   );

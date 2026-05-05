@@ -36,8 +36,9 @@ export default function StatsCards({
         >
           <span className="text-4xl">{card.icon}</span>
           <div>
+            {/* text-[#1e3a5f] */}
             <p className="text-sm text-gray-500">{card.title}</p>
-            <p className="text-2xl font-bold text-[#1e3a5f]">{card.value}</p>
+            <p className="text-2xl font-bold text-black">{card.value}</p>
           </div>
         </div>
       ))}

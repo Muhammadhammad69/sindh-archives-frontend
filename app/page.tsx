@@ -58,8 +58,10 @@ export default function Home() {
   return (
     <main className="min-h-screen bg-gray-100">
       {/* Header */}
-      <div className="bg-[#1e3a5f] text-white py-6 px-8 shadow">
-        <h1 className="text-2xl font-bold">Sindh Archives Dashboard</h1>
+      <div className="bg-green-700 text-white py-6 px-8 shadow">
+        <h1 className="text-2xl font-bold">
+          Sindh Archives Digitalization Dashboard
+        </h1>
         <p className="text-sm opacity-75 mt-1">Scanning Tracker System</p>
       </div>
 
@@ -74,30 +76,30 @@ export default function Home() {
         {/* Filter Bar */}
         <div className="bg-white rounded-xl shadow p-4">
           <p className="text-sm text-gray-500 mb-3 font-medium">Filter By:</p>
-          <FilterBar
-            selected={selectedRange}
-            onChange={handleFilterChange}
-          />
+          <FilterBar selected={selectedRange} onChange={handleFilterChange} />
         </div>
+        
+       
 
         {/* Users Table */}
-        {loading ? (
+        {/* {loading ? (
           <div className="text-center py-10 text-[#1e3a5f] font-medium">
-            Loading...
+            Loading ....
           </div>
-        ) : (
+        ) : ( */}
           <div>
             <div className="flex items-center justify-between mb-3">
-              <h2 className="text-lg font-bold text-[#1e3a5f]">
-                Users — {selectedRange === "today"
+              <h2 className="text-lg font-bold text-black">
+                Users —{" "}
+                {selectedRange === "today"
                   ? "Today"
                   : selectedRange === "yesterday"
-                  ? "Yesterday"
-                  : selectedRange === "week"
-                  ? "This Week"
-                  : selectedRange === "month"
-                  ? "This Month"
-                  : selectedRange}
+                    ? "Yesterday"
+                    : selectedRange === "week"
+                      ? "This Week"
+                      : selectedRange === "month"
+                        ? "This Month"
+                        : selectedRange}
               </h2>
               <p className="text-sm text-gray-500">
                 Total:{" "}
@@ -110,18 +112,16 @@ export default function Home() {
             <UsersTable
               users={isFiltered ? filteredUsers : users}
               total={isFiltered ? filteredTotal : totalImages}
+              isLoading={loading}
               onUserClick={setSelectedUser}
             />
           </div>
-        )}
+        {/* )} */}
       </div>
 
       {/* User Modal */}
       {selectedUser && (
-        <UserModal
-          user={selectedUser}
-          onClose={() => setSelectedUser(null)}
-        />
+        <UserModal user={selectedUser} onClose={() => setSelectedUser(null)} />
       )}
     </main>
   );

@@ -2,6 +2,8 @@
 
 import { useState, useEffect } from "react";
 import { getUserStats, getUserStatsFilter } from "@/lib/api";
+import { LoaderCircle } from 'lucide-react';
+
 
 interface UserModalProps {
   user: string;
@@ -46,7 +48,7 @@ export default function UserModal({ user, onClose }: UserModalProps) {
       <div className="bg-white rounded-2xl shadow-2xl w-full max-w-md p-6">
         {/* Header */}
         <div className="flex items-center justify-between mb-6">
-          <h2 className="text-xl font-bold text-[#1e3a5f] capitalize">
+          <h2 className="text-xl font-bold text-black capitalize">
             {user}
           </h2>
           <button
@@ -58,7 +60,7 @@ export default function UserModal({ user, onClose }: UserModalProps) {
         </div>
 
         {/* Total */}
-        <div className="bg-[#1e3a5f] rounded-xl p-4 text-white text-center mb-6">
+        <div className="bg-green-700 rounded-xl p-4 text-white text-center mb-6">
           <p className="text-sm opacity-75">Total All Time</p>
           <p className="text-3xl font-bold">{totalImages.toLocaleString()}</p>
         </div>
@@ -71,7 +73,7 @@ export default function UserModal({ user, onClose }: UserModalProps) {
               onClick={() => setSelectedRange(f.value)}
               className={`px-3 py-1.5 rounded-lg text-sm font-medium transition-all ${
                 selectedRange === f.value
-                  ? "bg-[#c9a227] text-white"
+                  ? "bg-green-700 text-white"
                   : "bg-gray-100 text-gray-600 hover:bg-gray-200"
               }`}
             >
@@ -103,9 +105,12 @@ export default function UserModal({ user, onClose }: UserModalProps) {
               : `${selectedRange} Ki Images`}
           </p>
           {loading ? (
-            <p className="text-2xl font-bold text-[#1e3a5f]">...</p>
+            <p className="text-2xl font-bold text-green-700">
+              <LoaderCircle className="animate-spin inline-block mr-2" />
+            </p>
           ) : (
-            <p className="text-2xl font-bold text-[#c9a227]">
+            <p className="text-2xl font-bold text-black">
+              
               {filteredImages?.toLocaleString() ?? 0}
             </p>
           )}
